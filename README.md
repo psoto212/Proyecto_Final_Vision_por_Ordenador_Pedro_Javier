@@ -128,7 +128,7 @@ python deteccion_guante.py    # ver la máscara azul y la velocidad de los guant
 
 ### Cámara (`camara.py`)
 Todas las pantallas leen la imagen a través de la clase `Camara`, que en cada imagen:
-1. **Quita la deformación de la lente** con los datos de la calibración. El "mapa" de corrección se calcula una sola vez al principio (`initUndistortRectifyMap`) y luego en cada imagen solo se aplica con `remap`, que es mucho más rápido que `undistort` (unos 4 ms por imagen).
+1. **Quita la deformación de la lente** con los datos de la calibración. El "mapa" de corrección se calcula una sola vez al principio (`initUndistortRectifyMap`) y luego en cada imagen solo se aplica con `remap`, que es mucho más rápido que `undistort`: en nuestro portátil tarda unos 1,9 ms por imagen, frente a unos 14 ms con `undistort`.
 2. La pone en **espejo**, para que moverse delante de la cámara sea natural.
 3. Calcula los **FPS** (suavizados para que no salten) y los pinta abajo a la izquierda en todas las pantallas.
 
